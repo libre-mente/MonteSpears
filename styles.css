@@ -1,0 +1,402 @@
+/* =========================================================
+   MONTE SPEARS — STYLES.CSS
+   Tactile newsprint, compass geometry & ink-splatter theme
+   ========================================================= */
+
+:root {
+  /* Paper & Ink Palette */
+  --paper: #dcd3c5;
+  --paper-sheet: #e8e0d3;
+  --paper-recess: #cfc4b3;
+  --ink: #171615;
+  --graphite: #45413c;
+  --line: #8a8073;
+  --splatter: #0d0c0c;
+
+  /* Spacing & Layout */
+  --max-width: 920px;
+  --radius-sharp: 0px;
+  --radius-soft: 2px;
+  --shadow-hard: 6px 6px 0px var(--ink);
+  --shadow-sheet: 4px 4px 0px rgba(23, 22, 21, 0.24);
+}
+
+/* Reset & Box Sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Courier New", Courier, "Lucida Console", Monaco, monospace;
+  font-size: 16px;
+  line-height: 1.7;
+  padding: 1.5rem 1.2rem 4rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Layered Compass Circles, Draftsman Lines & Ink Splatter Accents */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  background-image:
+    /* Scattered ink splatters */
+    radial-gradient(circle at 9% 14%, var(--splatter) 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 11% 16.5%, var(--splatter) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 18%, var(--splatter) 0 5px, transparent 6px),
+    radial-gradient(circle at 90% 20%, var(--splatter) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 72%, var(--splatter) 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 18% 82%, var(--splatter) 0 5px, transparent 6px),
+    radial-gradient(circle at 52% 48%, var(--splatter) 0 3.5px, transparent 4.5px),
+    /* Compass concentric rings */
+    repeating-radial-gradient(
+      circle at 50% 42%,
+      transparent 0px,
+      transparent 42px,
+      var(--line) 42px,
+      var(--line) 43px,
+      transparent 43px,
+      transparent 86px
+    );
+}
+
+/* Diagonal draftsman cross-lines */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(35deg, transparent 49.6%, var(--ink) 49.9%, var(--ink) 50.1%, transparent 50.4%),
+    linear-gradient(-35deg, transparent 49.6%, var(--ink) 49.9%, var(--ink) 50.1%, transparent 50.4%);
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Links */
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+  background-color: var(--ink);
+  color: var(--paper-sheet);
+  text-decoration: none;
+  outline: none;
+}
+
+/* =========================================================
+   HEADER & NAVIGATION
+   ========================================================= */
+.site-header {
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 1.15rem 0;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  padding: 0.15rem 0.3rem;
+  border-bottom: 1.5px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background-color: transparent;
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* =========================================================
+   HERO / FEATURED ALBUM BLOCK
+   ========================================================= */
+.album-hero {
+  display: grid;
+  grid-template-columns: minmax(230px, 315px) 1fr;
+  gap: 2rem;
+  align-items: start;
+  background-color: var(--paper-sheet);
+  border: 1.5px solid var(--ink);
+  padding: 1.75rem;
+  margin-bottom: 3.25rem;
+  box-shadow: var(--shadow-hard);
+}
+
+.cover-box {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: var(--paper-recess);
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+}
+
+.cover-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+
+.release-stamp {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.25rem 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.album-hero h1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.album-hero p {
+  color: var(--graphite);
+  font-size: 0.94rem;
+  margin-bottom: 1.4rem;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--ink);
+  color: var(--paper-sheet);
+  border: 1.5px solid var(--ink);
+  padding: 0.65rem 1.15rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--paper-sheet);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background-color: var(--ink);
+  color: var(--paper-sheet);
+}
+
+/* =========================================================
+   SECTIONS, SHEETS & RESPONSIVE VIDEO EMBEDS
+   ========================================================= */
+.page-section {
+  margin-bottom: 3.25rem;
+}
+
+.section-header {
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.section-header h2 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.section-header p {
+  color: var(--graphite);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.sheet {
+  background-color: var(--paper-sheet);
+  border: 1px solid var(--ink);
+  padding: 1.4rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sheet);
+}
+
+.sheet h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.sheet p {
+  color: var(--graphite);
+  font-size: 0.92rem;
+}
+
+.sheet-meta {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--graphite);
+  margin-bottom: 0.45rem;
+}
+
+/* 16:9 Responsive Video Embed Wrapper */
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  background-color: var(--paper-recess);
+  border: 1px solid var(--ink);
+  margin-bottom: 0.95rem;
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-slot-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: var(--graphite);
+  font-size: 0.86rem;
+}
+
+/* =========================================================
+   MAILING LIST FORM & FOOTER
+   ========================================================= */
+.subscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.subscribe-form input[type="email"] {
+  flex: 1 1 240px;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+
+.subscribe-form input[type="email"]:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  background-color: var(--paper-sheet);
+}
+
+.site-footer {
+  border-top: 2px solid var(--ink);
+  padding-top: 1.25rem;
+  color: var(--graphite);
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 720px) {
+  .album-hero {
+    grid-template-columns: 1fr;
+    padding: 1.3rem;
+    gap: 1.35rem;
+  }
+
+  .site-header {
+    margin-bottom: 2rem;
+  }
+}
