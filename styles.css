@@ -4,7 +4,7 @@
    ========================================================= */
 
 :root {
-  /* Paper & Ink Palette */
+  /* Paper & Ink Palette (Day Theme) */
   --paper: #dcd3c5;
   --paper-sheet: #e8e0d3;
   --paper-recess: #cfc4b3;
@@ -12,6 +12,8 @@
   --graphite: #45413c;
   --line: #8a8073;
   --splatter: #0d0c0c;
+  --overlay-opacity: 0.15;
+  --crossline-opacity: 0.08;
 
   /* Spacing & Layout */
   --max-width: 920px;
@@ -19,6 +21,21 @@
   --radius-soft: 2px;
   --shadow-hard: 6px 6px 0px var(--ink);
   --shadow-sheet: 4px 4px 0px rgba(23, 22, 21, 0.24);
+}
+
+/* Inverted Palette (Night Theme) */
+body.night {
+  --paper: #141312;
+  --paper-sheet: #1d1b19;
+  --paper-recess: #262320;
+  --ink: #e8e0d3;
+  --graphite: #bfb5a5;
+  --line: #5c544b;
+  --splatter: #f2ebe0;
+  --overlay-opacity: 0.09;
+  --crossline-opacity: 0.05;
+  --shadow-hard: 6px 6px 0px #080807;
+  --shadow-sheet: 4px 4px 0px rgba(0, 0, 0, 0.55);
 }
 
 /* Reset & Box Sizing */
@@ -43,6 +60,7 @@ body {
   padding: 1.5rem 1.2rem 4rem;
   position: relative;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Layered Compass Circles, Draftsman Lines & Ink Splatter Accents */
@@ -52,7 +70,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.15;
+  opacity: var(--overlay-opacity);
   background-image:
     /* Scattered ink splatters */
     radial-gradient(circle at 9% 14%, var(--splatter) 0 4.5px, transparent 5.5px),
@@ -81,7 +99,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.08;
+  opacity: var(--crossline-opacity);
   background-image:
     linear-gradient(35deg, transparent 49.6%, var(--ink) 49.9%, var(--ink) 50.1%, transparent 50.4%),
     linear-gradient(-35deg, transparent 49.6%, var(--ink) 49.9%, var(--ink) 50.1%, transparent 50.4%);
@@ -112,7 +130,7 @@ a:focus-visible {
 }
 
 /* =========================================================
-   HEADER & NAVIGATION
+   HEADER, NAVIGATION & BIG TOP-RIGHT THEME SWITCH
    ========================================================= */
 .site-header {
   border-top: 2.5px solid var(--ink);
@@ -138,6 +156,14 @@ a:focus-visible {
   color: var(--ink);
 }
 
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.1rem;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -156,6 +182,48 @@ a:focus-visible {
   background-color: transparent;
   color: var(--ink);
   border-bottom-color: var(--ink);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background-color: var(--paper-sheet);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 0.55rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background-color: var(--ink);
+  color: var(--paper-sheet);
+  outline: none;
+}
+
+.theme-toggle:active {
+  transform: translate(1px, 1px);
+}
+
+.theme-indicator {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1.5px solid currentColor;
+  background-color: currentColor;
+  border-radius: 50%;
+}
+
+body.night .theme-indicator {
+  background-color: transparent;
 }
 
 /* =========================================================
@@ -394,6 +462,10 @@ a:focus-visible {
   box-shadow: 3px 3px 0px rgba(23, 22, 21, 0.18);
 }
 
+body.night .lyric-accordion {
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+}
+
 .lyric-accordion summary {
   list-style: none;
   cursor: pointer;
@@ -508,6 +580,11 @@ a:focus-visible {
 
   .site-header {
     margin-bottom: 2rem;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .lyric-body {
