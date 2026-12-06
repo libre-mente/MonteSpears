@@ -368,6 +368,82 @@ a:focus-visible {
 }
 
 /* =========================================================
+   LYRICS SECTION, ALBUM SUBSECTIONS & TRACKLIST INDEX
+   ========================================================= */
+.album-lyrics-group {
+  margin-bottom: 2.5rem;
+}
+
+.subsection-header {
+  background-color: var(--paper-recess);
+  border: 1.5px solid var(--ink);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.subsection-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.track-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.5rem 1rem;
+  background-color: var(--paper-sheet);
+  border: 1px solid var(--ink);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.35rem;
+}
+
+.track-index a {
+  font-size: 0.86rem;
+  text-decoration: none;
+  padding: 0.2rem 0.35rem;
+  border-left: 2px solid var(--line);
+}
+
+.track-index a:hover,
+.track-index a:focus-visible {
+  background-color: var(--ink);
+  color: var(--paper-sheet);
+  border-left-color: var(--ink);
+}
+
+.lyric-sheet {
+  scroll-margin-top: 1.25rem;
+}
+
+.lyric-sheet h4 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.lyric-body p {
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+}
+
+.lyric-body p:last-child {
+  margin-bottom: 0;
+}
+
+.back-to-index {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--graphite);
+}
+
+/* =========================================================
    MAILING LIST FORM & FOOTER
    ========================================================= */
 .subscribe-form {
@@ -416,5 +492,9 @@ a:focus-visible {
 
   .site-header {
     margin-bottom: 2rem;
+  }
+
+  .track-index {
+    grid-template-columns: 1fr;
   }
 }
