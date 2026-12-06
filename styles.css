@@ -1,30 +1,11 @@
 /* =========================================================
    MONTE SPEARS — STYLES.CSS
    Tactile newsprint, compass geometry & ink-splatter theme
+   Night Mode default with Day Mode light-paper toggle
    ========================================================= */
 
 :root {
-  /* Paper & Ink Palette (Day Theme) */
-  --paper: #dcd3c5;
-  --paper-sheet: #e8e0d3;
-  --paper-recess: #cfc4b3;
-  --ink: #171615;
-  --graphite: #45413c;
-  --line: #8a8073;
-  --splatter: #0d0c0c;
-  --overlay-opacity: 0.15;
-  --crossline-opacity: 0.08;
-
-  /* Spacing & Layout */
-  --max-width: 920px;
-  --radius-sharp: 0px;
-  --radius-soft: 2px;
-  --shadow-hard: 6px 6px 0px var(--ink);
-  --shadow-sheet: 4px 4px 0px rgba(23, 22, 21, 0.24);
-}
-
-/* Inverted Palette (Night Theme) */
-body.night {
+  /* Inverted Palette (Default Night Theme) */
   --paper: #141312;
   --paper-sheet: #1d1b19;
   --paper-recess: #262320;
@@ -34,8 +15,28 @@ body.night {
   --splatter: #f2ebe0;
   --overlay-opacity: 0.09;
   --crossline-opacity: 0.05;
+
+  /* Spacing & Layout */
+  --max-width: 920px;
+  --radius-sharp: 0px;
+  --radius-soft: 2px;
   --shadow-hard: 6px 6px 0px #080807;
   --shadow-sheet: 4px 4px 0px rgba(0, 0, 0, 0.55);
+}
+
+/* Light Paper & Ink Palette (Day Theme Override) */
+body.day {
+  --paper: #dcd3c5;
+  --paper-sheet: #e8e0d3;
+  --paper-recess: #cfc4b3;
+  --ink: #171615;
+  --graphite: #45413c;
+  --line: #8a8073;
+  --splatter: #0d0c0c;
+  --overlay-opacity: 0.15;
+  --crossline-opacity: 0.08;
+  --shadow-hard: 6px 6px 0px var(--ink);
+  --shadow-sheet: 4px 4px 0px rgba(23, 22, 21, 0.24);
 }
 
 /* Reset & Box Sizing */
@@ -218,12 +219,12 @@ a:focus-visible {
   width: 0.85rem;
   height: 0.85rem;
   border: 1.5px solid currentColor;
-  background-color: currentColor;
+  background-color: transparent;
   border-radius: 50%;
 }
 
-body.night .theme-indicator {
-  background-color: transparent;
+body.day .theme-indicator {
+  background-color: currentColor;
 }
 
 /* =========================================================
@@ -459,11 +460,11 @@ body.night .theme-indicator {
   background-color: var(--paper-sheet);
   border: 1px solid var(--ink);
   margin-bottom: 0.55rem;
-  box-shadow: 3px 3px 0px rgba(23, 22, 21, 0.18);
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
 }
 
-body.night .lyric-accordion {
-  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+body.day .lyric-accordion {
+  box-shadow: 3px 3px 0px rgba(23, 22, 21, 0.18);
 }
 
 .lyric-accordion summary {
