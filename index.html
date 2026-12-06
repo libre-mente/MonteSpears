@@ -6,21 +6,50 @@
   <title>Monte Spears — The Beginning of the End of my Beginning (my first 40 years)</title>
   <meta name="description" content="Official home of Monte Spears. Debut 14-track solo acoustic album 'The Beginning of the End of my Beginning (my first 40 years)' releasing December 23, 2026—featuring full-length performances, album lyrics, and writings." />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("monteSpearsTheme") === "night") {
+          document.documentElement.classList.add("preload-night");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("monteSpearsTheme") === "night") {
+          document.body.classList.add("night");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <div class="wrap">
 
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
       <a href="#top" class="site-brand" id="top">Monte Spears</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#album">Album</a>
-        <a href="#videos">Videos</a>
-        <a href="#lyrics">Lyrics</a>
-        <a href="#writings">Writings</a>
-        <a href="#subscribe">Mailing List</a>
-        <a href="https://christophermontespears.com" target="_blank" rel="noopener">Classical &rarr;</a>
-      </nav>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#album">Album</a>
+          <a href="#videos">Videos</a>
+          <a href="#lyrics">Lyrics</a>
+          <a href="#writings">Writings</a>
+          <a href="#subscribe">Mailing List</a>
+          <a href="https://christophermontespears.com" target="_blank" rel="noopener">Classical &rarr;</a>
+        </nav>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch between day theme and night theme">
+          <span class="theme-indicator" aria-hidden="true"></span>
+          <span class="theme-label">Night Mode</span>
+        </button>
+      </div>
     </header>
 
     <!-- ==================== ALBUM HERO ==================== -->
@@ -360,7 +389,7 @@
             I got me, I'm all I need, I am happy when I'm free<br />
             I've got me, I'm all I need, I am free</p>
 
-            <p>I got me, I'm all I need, I am happy when I'm free<br />
+            <p>I got me, I'm all I need, I'm happy when I'm free<br />
             I've got me, I'm all I need, I am free</p>
           </div>
         </details>
@@ -740,5 +769,31 @@
     </footer>
 
   </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      var label = btn.querySelector(".theme-label");
+
+      function syncButtonState() {
+        var isNight = document.body.classList.contains("night");
+        btn.setAttribute("aria-pressed", isNight ? "true" : "false");
+        if (label) {
+          label.textContent = isNight ? "Day Mode" : "Night Mode";
+        }
+      }
+
+      syncButtonState();
+
+      btn.addEventListener("click", function () {
+        var isNight = document.body.classList.toggle("night");
+        try {
+          localStorage.setItem("monteSpearsTheme", isNight ? "night" : "day");
+        } catch (e) {}
+        syncButtonState();
+      });
+    })();
+  </script>
 </body>
 </html>
