@@ -6,22 +6,13 @@
   <title>Monte Spears — The Beginning of the End of my Beginning (my first 40 years)</title>
   <meta name="description" content="Official home of Monte Spears. Debut 14-track solo acoustic album 'The Beginning of the End of my Beginning (my first 40 years)' releasing December 23, 2026—featuring full-length performances, album lyrics, and writings." />
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    (function () {
-      try {
-        if (localStorage.getItem("monteSpearsTheme") === "night") {
-          document.documentElement.classList.add("preload-night");
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
   <script>
     (function () {
       try {
-        if (localStorage.getItem("monteSpearsTheme") === "night") {
-          document.body.classList.add("night");
+        if (localStorage.getItem("monteSpearsTheme") === "day") {
+          document.body.classList.add("day");
         }
       } catch (e) {}
     })();
@@ -45,9 +36,9 @@
           id="theme-toggle"
           class="theme-toggle"
           aria-pressed="false"
-          aria-label="Switch between day theme and night theme">
+          aria-label="Switch between night theme and day theme">
           <span class="theme-indicator" aria-hidden="true"></span>
-          <span class="theme-label">Night Mode</span>
+          <span class="theme-label">Day Mode</span>
         </button>
       </div>
     </header>
@@ -389,7 +380,7 @@
             I got me, I'm all I need, I am happy when I'm free<br />
             I've got me, I'm all I need, I am free</p>
 
-            <p>I got me, I'm all I need, I'm happy when I'm free<br />
+            <p>I got me, I'm all I need, I am happy when I'm free<br />
             I've got me, I'm all I need, I am free</p>
           </div>
         </details>
@@ -777,19 +768,19 @@
       var label = btn.querySelector(".theme-label");
 
       function syncButtonState() {
-        var isNight = document.body.classList.contains("night");
-        btn.setAttribute("aria-pressed", isNight ? "true" : "false");
+        var isDay = document.body.classList.contains("day");
+        btn.setAttribute("aria-pressed", isDay ? "true" : "false");
         if (label) {
-          label.textContent = isNight ? "Day Mode" : "Night Mode";
+          label.textContent = isDay ? "Night Mode" : "Day Mode";
         }
       }
 
       syncButtonState();
 
       btn.addEventListener("click", function () {
-        var isNight = document.body.classList.toggle("night");
+        var isDay = document.body.classList.toggle("day");
         try {
-          localStorage.setItem("monteSpearsTheme", isNight ? "night" : "day");
+          localStorage.setItem("monteSpearsTheme", isDay ? "day" : "night");
         } catch (e) {}
         syncButtonState();
       });
