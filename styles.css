@@ -368,7 +368,7 @@ a:focus-visible {
 }
 
 /* =========================================================
-   LYRICS SECTION, ALBUM SUBSECTIONS & TRACKLIST INDEX
+   LYRICS SECTION, ALBUM SUBSECTIONS & COLLAPSIBLE SONGS
    ========================================================= */
 .album-lyrics-group {
   margin-bottom: 2.5rem;
@@ -378,7 +378,7 @@ a:focus-visible {
   background-color: var(--paper-recess);
   border: 1.5px solid var(--ink);
   padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .subsection-header h3 {
@@ -387,40 +387,65 @@ a:focus-visible {
   line-height: 1.35;
 }
 
-.track-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 0.5rem 1rem;
+.lyric-accordion {
   background-color: var(--paper-sheet);
   border: 1px solid var(--ink);
-  padding: 1.1rem 1.25rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 0.55rem;
+  box-shadow: 3px 3px 0px rgba(23, 22, 21, 0.18);
 }
 
-.track-index a {
-  font-size: 0.86rem;
-  text-decoration: none;
-  padding: 0.2rem 0.35rem;
-  border-left: 2px solid var(--line);
+.lyric-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.track-index a:hover,
-.track-index a:focus-visible {
+.lyric-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.lyric-accordion summary:hover,
+.lyric-accordion summary:focus-visible {
   background-color: var(--ink);
   color: var(--paper-sheet);
-  border-left-color: var(--ink);
+  outline: none;
 }
 
-.lyric-sheet {
-  scroll-margin-top: 1.25rem;
+.lyric-accordion[open] summary {
+  background-color: var(--ink);
+  color: var(--paper-sheet);
+  border-bottom: 1px solid var(--ink);
 }
 
-.lyric-sheet h4 {
-  font-size: 1.12rem;
+.track-num {
+  font-size: 0.82rem;
+  opacity: 0.75;
+  min-width: 1.6rem;
+}
+
+.track-title {
+  flex: 1;
+}
+
+.track-toggle::before {
+  content: "+";
+  font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px dashed var(--line);
+}
+
+.lyric-accordion[open] .track-toggle::before {
+  content: "\2212";
+}
+
+.lyric-body {
+  padding: 1.35rem 1.4rem 1.5rem;
 }
 
 .lyric-body p {
@@ -432,15 +457,6 @@ a:focus-visible {
 
 .lyric-body p:last-child {
   margin-bottom: 0;
-}
-
-.back-to-index {
-  display: inline-block;
-  margin-top: 1.1rem;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--graphite);
 }
 
 /* =========================================================
@@ -494,7 +510,7 @@ a:focus-visible {
     margin-bottom: 2rem;
   }
 
-  .track-index {
-    grid-template-columns: 1fr;
+  .lyric-body {
+    padding: 1.1rem 1.15rem 1.25rem;
   }
 }
