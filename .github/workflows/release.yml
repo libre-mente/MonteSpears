@@ -1,0 +1,28 @@
+name: Flip Album to Released
+
+on:
+  schedule:
+    # Dec 23, 2026 at 6:28 PM MST = Dec 24, 2026 at 01:28 AM UTC
+    - cron: '28 1 24 12 *'
+  workflow_dispatch: {} # Lets you test or run it manually
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Update index.html text
+        run: |
+          sed -i 's/Releasing Dec 23, 2026 &bull; 6:28 PM MST/Out Now \&bull; Anarch Records/g' index.html
+          sed -i 's/Pre-Save Album &rarr;/Listen to the album here \&rarr;/g' index.html
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || (git add index.html && git commit -m "Album released: update CTA to Listen Now" && git push)
